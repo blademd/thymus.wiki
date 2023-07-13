@@ -99,6 +99,8 @@ It is worth mentioning that the Tab key for the input field does not move the fo
 
 It is possible to hide/show the left sidebar by Ctrl+B. Obviously, the auto-complete won't be available if there is no sidebar.
 
+The status bar shows some current meta information for the opened configuration. You can find here a platform type, how many spaces it uses for indentation, how many lines there are, the theme for highlighting, the file encoding, and its path. If a user sets a name for the context it will be in the status bar too.
+
 The working screen supports all hotkeys and can show any modal dialogs on top of it. You can open other files from this screen, switch to another context, close the current one, show logs, or leave the application.
 
 <details>
