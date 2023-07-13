@@ -61,4 +61,16 @@ Due to the context switch dialog being modal, you can't open it several times. A
 
 </details>
 
+## Logs dialog (modal)
 
+To facilitate the troubleshooting of any issues there is the logs dialog. For example, it shows all failed attempts to open files if their type was incorrectly chosen in the platform selector. By default, the log system saves messages up to the INFO level.
+
+Due to the logs dialog being modal, you can't open it several times. Also, there is only one key supported, the Escape. The rest hotkeys are not available on modal screens!
+
+<details>
+	<summary>Screenshot</summary>
+	<hr>
+  
+ ![thymus_logs_dialog](https://github.com/blademd/thymus/assets/1499024/8c0fe61c-aeeb-4b62-9bc8-38212d51b9e7)
+
+</details>
