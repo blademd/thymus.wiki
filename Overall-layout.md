@@ -74,3 +74,39 @@ Due to the logs dialog being modal, you can't open it several times. Also, there
  ![thymus_logs_dialog](https://github.com/blademd/thymus/assets/1499024/8c0fe61c-aeeb-4b62-9bc8-38212d51b9e7)
 
 </details>
+
+## Working screen
+
+The working screen is the most important element of Thymus. It consists of several elements:
+
+* Text field.
+* Path bar.
+* Input field.
+* Left sidebar.
+* Status bar.
+
+The text field is scrollable in two dimensions area. It contains Thymus' output (e.g., a part of the configuration) or nothing. There are some important moments connected with this field.
+
+First, huge outputs are not shown at once, instead, Thymus send them piece by piece during scrolling the text field by mouse down. This is due to the current limitation of Textual, it can not handle huge outputs without a noticeable lag. To reduce the load on a user's CPU Thymus sends a new piece only each fourth scroll-down event. Scrolling text down with the Arrow key does not produce the same effect. This is by design to allow a user to reach the end of the current output without any updates of the text field.
+
+Second, the night and day modes switch the background colors of all visible elements on the screen. There is some limitation for already shown text. It will contain the previous background color until the next "show". For a long text, the new background color will be set after several screens during the scrolling down. We will try to fix that in upcoming releases.
+
+The path bar contains a current path in terms of a selected platform. In general, all platforms have some tree of paths, the path bar depicts the current working path selected by a user from this tree. It adapts to the screen width and may be varied in length.
+
+The input field is the main working element. Users put their commands here to see some results in the text field. For every symbol sent by a user, Thymus tries to sum them together and find possible options for auto-complete. These options are immediately shown in the left sidebar updating the content of this bar again and again. This matching is case-insensitive. The user can select a single option among several options right from the input field by the Up and Down Arrow keys. So, there is no need to switch the focus from the input field to the sidebar. The Tab key allows the user to complete the input to a value of the selected option from the sidebar.
+
+It is worth mentioning that the Tab key for the input field does not move the focus further to the next element of the working screen. It is by design. You can avoid this artificial limitation by using the Shift+Tab combo.
+
+It is possible to hide/show the left sidebar by Ctrl+B. Obviously, the auto-complete won't be available if there is no sidebar.
+
+The working screen supports all hotkeys and can show any modal dialogs on top of it. You can open other files from this screen, switch to another context, close the current one, show logs, or leave the application.
+
+<details>
+	<summary>Screenshots</summary>
+	<hr>
+  
+ ![thymus_working_screen](https://github.com/blademd/thymus/assets/1499024/e6bcd416-2318-4797-890c-d8e247ab6030)
+
+ ![thymus_working_screen_no_sidebar](https://github.com/blademd/thymus/assets/1499024/738a78b3-e7d4-48b7-b74a-7efc1ae6d6aa)
+
+</details>
