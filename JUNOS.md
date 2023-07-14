@@ -22,7 +22,14 @@ Here we have the two sections and one stub element (description). Please note th
 
 ### Heuristics
 
-Thymus supports some heuristics mechanism for navigation. The application understands two notations for the IFD and IFL pair. You can visit or display either the `xe-0/0/0 unit 0` or `xe-0/0/0.0` configuration. The auto-complete is also supported for both cases. 
+Thymus supports some heuristics mechanism for navigation. The application understands two notations for the IFD and IFL pair. You can visit or display either the `xe-0/0/0 unit 0` or `xe-0/0/0.0` configuration. The auto-complete is also supported for both cases.
+
+## Settings
+
+Every context is configured by Thymus immediately after the start. A user can tune the settings for the exact context without saving them to the system configuration file. Also, the altered settings do not influence other contexts of the same type. For this task, there is the command `set`.
+
+* `set spaces` command overwrites the value received during the bootstrap of the context. It can be only 1, 2, or 4.
+* `set name` command sets the name of the context. By default, all contexts are unnamed. Without this setting, the comparing sub-command will not work. The name must contain between 4 and 16 symbols from the "0-9", and/or "a-z" sets.
 
 ## Commands
 
@@ -37,6 +44,54 @@ Thymus uses the same set of commands that JUNOS does, and some additional ones.
 * * `top go path` allows a user to change the section from any other by the path argument.
 * `up` command without any arguments returns a user from the section to its parent. The command supports a number of sections to return. If the number is larger than the possible depth, the `up` works as the `top`.
 * * `up show` allows a user to do a negative lookahead, but it does not support any additional arguments for the `show` part.
+
+### Show Sub-Commands
+
+The `show` command supports sub-commands after the "|" symbol. These sub-commands can be stacked into a pipeline. Nested with the `top` command, the `show` command supports all the same sub-commands as without the nesting. We can describe it by the next pseudo-regular expression rule: "(top)? show (path)? (| sub-command)*".
+
+There are three types of sub-commands: leading, passthrough, and terminating. The leading sub-command can be placed only after the first "|" symbol of the pipeline. In other words, this is the first sub-command in the line. The passthrough sub-commands can be placed anywhere, and the terminating sub-command can be placed only at the end of an expression. For example, "(top)? show (path)? (| leading)? (| passthrough)* (| terminating)?".
+
+The `filter` sub-command is a passthrough type. It compares line by line the output received from the `show` command before displaying it on the screen. For comparison, the sub-command uses a [PCRE](https://www.pcre.org/) rule (Python's search method), and returns a line if and only if this rule is positive for this line. The PCRE rule can be expressed with or without the quotation ("some rule"), but for sophisticated expressions, it's better to use quotes.
+
+> show | filter "^xe-1/\d/\d{2}$"
+
+> show protocols l2circuit | filter "neighbor 10.(?:\d{1,3}.){2}15"
+
+The `wc_filter` (wildcard filter) is a passthrough type. This sub-command considers the names of all inner sections and compares a PCRE rule against them. If the rule is positive the sub-command outputs all the respective section's lines. In other words, it allows you to filter sections by their name. The "{" symbol must be omitted in the PCRE rule.
+
+> show interfaces | wc_filter "^xe-(?\d{1}/){2}0"
+
+The `count` is a terminating type. It counts the lines.
+
+> show routing-options | count
+
+The `save` is a terminating type with a mandatory argument that specifies a filename. The encoding of the file is equal to the encoding previously selected in the open dialog.
+
+> show routing-instances | save file1.conf
+
+> show | filter "address" | save file2.conf
+
+The `stubs` is a leading type. This sub-command displays only the stubs of the immediate section, where the user's path points. It filters out all nested sections and their content.
+
+> show system | stubs
+
+The `sections` is a leading type. It constructs a list of names of all nested sections.
+
+> show | sections
+
+> show protocols | sections
+
+The `inactive` is a leading type. It is useful to find out which sections and/or stubs are marked with the "inactive:" statement.
+
+> show | inactive
+
+> show routing-options static | inactive
+
+The `compare` is a leading type. A user can compare a distinct section with all its content from one context with the same section (path) from another. From the top of the context, all sections will be compared between contexts. This sub-command requires both contexts to be named.
+
+## Misc
+
+If a user got used to working with one platform, it is possible to use the same set of commands for all platforms. In other words, the `filter` and `include` are interchangeable, `diff` and `compare` too, and so on.
 
 
 
