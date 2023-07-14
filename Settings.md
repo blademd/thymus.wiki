@@ -25,6 +25,10 @@ All settings are stored inside the "settings/thymus.json" file. There is a struc
 * `crop` key has a value from [0, 1, "0", "1", "on", "off"]. This option allows a parser to crop lines from the beginning (refer to the documentation of a selected platform). It requires the heuristics mode to be enabled first!
 * `promisc` key has a value from [0, 1, "0", "1", "on", "off"]. This option checks the config to have the "end" keyword at the bottom.
 
+## logging.conf
+
+This file has a well-known structure. You can find the extensive description in the [Python documentation](https://docs.python.org/3/library/logging.config.html#configuration-file-format). By default, the log system uses a file-rotating mechanism that creates no more than 5 log files each of which is not bigger than 5 megabytes. The logs could be found in the "log/thymus.log" file.
+
 <details>
    <summary>Screenshots</summary>
    <hr>
