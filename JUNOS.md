@@ -89,6 +89,10 @@ The `inactive` is a leading type. It is useful to find out which sections and/or
 
 The `compare` is a leading type. A user can compare a distinct section with all its content from one context with the same section (path) from another. From the top of the context, all sections will be compared between contexts. This sub-command requires both contexts to be named.
 
+> show | compare file02
+
+> show interfaces lo0 | compare file02
+
 ## Misc
 
 If a user got used to working with one platform, it is possible to use the same set of commands for all platforms. In other words, the `filter` and `include` are interchangeable, `diff` and `compare` too, and so on.
