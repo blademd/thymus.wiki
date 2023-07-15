@@ -1,0 +1,93 @@
+## General Info
+
+Cisco IOS is one of the oldest and most popular network operation systems. Lots of successors inherit the logic this OS made. The IOS family includes several products: IOS, IOS-XE, IOS-XR, and NX-OS. Thymus supports IOS and IOS-XE as very similar systems. The support of IOS-XR and NX-OS is probable, but not tested.
+
+## Core Concepts
+
+The IOS configuration's structure is pretty old and not as well-formatted as some other more modern systems. Thymus makes some guessing to parse it which should be noted by users.
+
+Building AST, Thymus splits the config into a hierarchy of sections and finite instructions. There is no clear separation of whether the line is an entrance to a section or an instruction itself, so Thymus heavily depends on the indentation of lines. Take a look at the next example.
+
+```
+aaa accounting update periodic 1
+aaa accounting network default
+ action-type stop-only
+ group radius
+! 
+```
+
+Thymus considers the first line as a finite instruction or a stub. The second and third lines have different numbers of spaces in front of them. For this reason, Thymus deduces that the second line is a section and, until Thymus meets a line at the same indentation level (0 spaces in this example, i.e., the line which starts with the "!"), it counts every line as the inner lines of this section. Also, sections could be nested, and the algorithm understands that.
+
+Thymus does not use the "!" symbol as the section's exit flag. The configuration structure is not stringent, and sometimes sections finish without the "!" at the end.
+
+```
+redundancy
+ main-cpu
+  auto-sync running-config
+ mode sso
+!
+```
+
+In the above example, there are two sections, "redundancy" and "main-cpu". Thymus decides so by the indentation rule described before. The "redundancy" section has the "!" at the end, but the "main-cpu" does not. Thymus sets the "mode sso" line as a stub of the "redundancy" section but not the "main-cpu".
+
+Another important thing is the accessible flag. The section's names are not atomic. In other words, if a section's name is comprised of at least two words, Thymus will split this name by these words. This is due to the repeating words from left to right united under the same hierarchy levels of a tree. Let's take the section from one of the previous examples: "aaa accounting network default". Thymus creates the four buds on the tree, but a user can not visit or display every one of them. There is no sense in that because "aaa", "aaa accounting", and "aaa network" do not have any stubs or nested sections. All of these buds are marked as not accessible, and Thymus will show an error when a user tries to visit or display one.
+
+### Heuristics
+
+As was previously stated, IOS' structure has some flaws. Thymus tries to address them to increase user experience.
+
+The first step is that some important sections behave differently: "interface" and "route-map". Let's consider the artificial example below.
+
+```
+interface TenGigabitEthernet 0/0
+ description "TEST"
+!
+interface TenGigabitEthernet 0/1
+!
+```
+
+The algorithm deduces that the first line is a section, but the fourth is not. For this reason, the first line becomes a branch of the tree, and a user can navigate to it, but the fourth does not. The auto-complete mechanism is also absent of any knowledge about the second interface. The same is true for any other sections of the configuration. But for interfaces and route maps, Thymus makes an exception. It understands that these types of sections are too important for a network engineer, and parses them more carefully. So, in the example above the "TenGigabitEthernet 0/1" is also a section, the user can visit it despite its emptiness. It makes sense because the user knows how many interfaces are there, or which parts of a route map really exist.
+
+Moreover, the "interface" and "route-map" sections are clear from inaccessibility. A user can navigate them for more convenience if the user wants to see all interfaces at once, for example.
+
+> There were some thoughts also about the "vlan" section. But it requires some further discussion.
+
+The second big step is the improved heuristics for all finite instructions. A lot of stubs at the same level of hierarchy share some number of keywords from left to right. Thymus artificially unites them together by this marker. You can not navigate these new branches, but you can display them.
+
+> By default, the improved heuristics is disabled!
+
+Here is another example.
+
+```
+service nagle
+no service pad
+service tcp-keepalives-in
+service tcp-keepalives-out
+service timestamps debug datetime localtime
+service timestamps log datetime localtime
+service password-encryption
+service linenumber
+service internal
+service counters max age 10
+service unsupported-transceiver
+```
+
+All of these lines are finite instructions (or stubs in terms of the application). Thymus creates a virtual branch where the first bud is the "service". The accessibility rule does not apply here for display purposes. If a user wants to display the "service" from the root section, Thymus will show all these lines. The user can just use the "show" command with the "filter service" sub-command for this goal, but this approach has some limitations.
+
+The filtering requires a [PCRE](https://www.pcre.org/) rule, the heuristics mechanism does not. This rule should consider the "no" keyword (the second line of the example above), the heuristics mechanism does it by default. The latter also understands the concept of levels, and it won't show stubs from any nested sections. To account for it, the PCRE rule must be more sophisticated.
+
+The improved heuristics algorithm works under any level of hierarchy.
+
+## Settings
+
+Every context is configured by Thymus immediately after the start. A user can tune the settings for the exact context without saving them to the system configuration file. Also, the altered settings do not influence other contexts of the same type. For this task, there is the command set.
+
+* `set spaces` command overwrites the value received during the bootstrap of the context. It can be only 1, 2, or 4.
+* `set name` command sets the name of the context. By default, all contexts are unnamed. Without this setting, the comparing sub-command will not work. The name must contain between 4 and 16 symbols from the "0-9", and/or "a-z" sets.
+* `set heuristics` command overwrites the value received during the bootstrap of the context. It can be only 0, 1, "0", "1", "on", or "off.
+* `set crop` command overwrites the value received during the bootstrap of the context. It can be only 0, 1, "0", "1", "on", or "off.
+* `set promisc` command overwrites the value received during the bootstrap of the context. It can be only 0, 1, "0", "1", "on", or "off.
+
+
+
+
