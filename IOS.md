@@ -91,6 +91,60 @@ Every context is configured by Thymus immediately after the start. A user can tu
 * `set crop` command overwrites the value received during the bootstrap of the context. It can be only 0, 1, "0", "1", "on", or "off.
 * `set promisc` command overwrites the value received during the bootstrap of the context. It can be only 0, 1, "0", "1", "on", or "off.
 
+## Commands
+
+Thymus uses the same set of commands that IOS does, and some additional ones.
+
+* `show` is one of the most popular commands. It shows a configuration of the current section, or whole the file if the section is root (top). It also supports an argument with the relative path: `show interface loopback0` from the root, or `show loopback 0` from the "interface" section.
+* * A special argument for the command is the "version" or "ver". Thymus pays attention to this stub and saves it separately. As a side effect of this, you can display the version of the configuration with one simple command.
+* `go` is the next of the most popular commands. It requires a path as its only argument. For example, to reach the BGP section is just `go router bgp 64512` from the top.
+* `end` returns you to the root of the tree.
+* * `end show` shows the whole configuration from any section.
+* * `end show path` shows the section's configuration reachable by the path argument (e.g., `end show interface loopback0`).
+* * `end go path` allows a user to change the section from any other by the path argument.
+* `exit` command without any arguments returns a user from the section to its parent. The command supports a number of sections to return. If the number is larger than the possible depth, the `exit` works as the `end`.
+* * `exit show` allows a user to do a negative lookahead, but it does not support any additional arguments for the `show` part.
+
+### Show Sub-Commands
+
+The `show` command supports sub-commands after the "|" symbol. These sub-commands can be stacked into a pipeline. Nested with the `end` command, the `show` command supports all the same sub-commands as without the nesting. We can describe it by the next pseudo-regular expression rule: "(end)? show (path)? (| sub-command)*".
+
+There are three types of sub-commands: leading, passthrough, and terminating. The leading sub-command can be placed only after the first "|" symbol of the pipeline. In other words, this is the first sub-command in the line. The passthrough sub-commands can be placed anywhere, and the terminating sub-command can be placed only at the end of an expression. For example, "(end)? show (path)? (| leading)? (| passthrough)* (| terminating)?".
+
+The `include` sub-command is a passthrough type. It compares line by line the output received from the `show` command before displaying it on the screen. For comparison, the sub-command uses a [PCRE](https://www.pcre.org/) rule (Python's search method), and returns a line if and only if this rule is positive for this line. The PCRE rule can be expressed with or without the quotation ("some rule"), but for sophisticated expressions, it's better to use quotes.
+
+> show | include "Ethernet-0/\d/\d{2}"
+
+> show router ospf 1 | include "network 10.(?:\d{1,3}.){2}15"
+
+The `wildcard` is a passthrough type. This sub-command considers the names of all inner sections and compares a PCRE rule against them. If the rule is positive the sub-command outputs all the respective section's lines. In other words, it allows you to filter sections by their name.
+
+> show interface | wildcard ".+\sPort-Channel\d+"
+
+The `count` is a terminating type. It counts the lines.
+
+> show aaa | count
+
+The `save` is a terminating type with a mandatory argument that specifies a filename. The encoding of the file is equal to the encoding previously selected in the open dialog.
+
+> show route-map | save file1.conf
+
+> show | include "address" | save file2.conf
+
+The `stubs` is a leading type. This sub-command displays only the stubs of the immediate section, where the user's path points. It filters out all nested sections and their content.
+
+> show | stubs
+
+The `sections` is a leading type. It constructs a list of names of all nested sections.
+
+> show | sections
+
+> show router bgp 64512 | sections
+
+## Misc
+
+If a user got used to working with one platform, it is possible to use the same set of commands for all platforms. In other words, the `include` and `filter` are interchangeable, `diff` and `compare` too, and so on.
+
 
 
 
