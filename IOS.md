@@ -30,7 +30,7 @@ redundancy
 
 In the above example, there are two sections, "redundancy" and "main-cpu". Thymus decides so by the indentation rule described before. The "redundancy" section has the "!" at the end, but the "main-cpu" does not. Thymus sets the "mode sso" line as a stub of the "redundancy" section but not the "main-cpu".
 
-Another important thing is the accessible flag. The section's names are not atomic. In other words, if a section's name is comprised of at least two words, Thymus will split this name by these words. This is due to the repeating words from left to right united under the same hierarchy levels of a tree. Let's take the section from one of the previous examples: "aaa accounting network default". Thymus creates the four buds on the tree, but a user can not visit or display every one of them. There is no sense in that because "aaa", "aaa accounting", and "aaa network" do not have any stubs or nested sections. All of these buds are marked as not accessible, and Thymus will show an error when a user tries to visit or display one.
+Another important thing is the accessible flag. The section's names are not atomic. In other words, if a section's name is comprised of at least two words, Thymus will split this name by these words. This is due to the repeating words from left to right united under the same hierarchy levels of a tree. Let's take the section from one of the previous examples: "aaa accounting network default". Thymus creates a branch with the four buds, but a user can not visit or display every one of them. There is no sense in that because "aaa", "aaa accounting", and "aaa accounting network" do not have any stubs or nested sections. All of these buds are marked as not accessible, and Thymus will show an error when a user tries to visit or display one.
 
 ### Heuristics
 
@@ -56,8 +56,6 @@ The second big step is the improved heuristics for all finite instructions. A lo
 
 > By default, the improved heuristics is disabled!
 
-Here is another example.
-
 ```
 service nagle
 no service pad
@@ -72,9 +70,14 @@ service counters max age 10
 service unsupported-transceiver
 ```
 
-All of these lines are finite instructions (or stubs in terms of the application). Thymus creates a virtual branch where the first bud is the "service". The accessibility rule does not apply here for display purposes. If a user wants to display the "service" from the root section, Thymus will show all these lines. The user can just use the "show" command with the "filter service" sub-command for this goal, but this approach has some limitations.
+All of these lines are finite instructions (or stubs in terms of the application). Thymus creates a virtual branch where the first bud is the "service". The accessibility rule does not apply here for display purposes. If a user wants to display the "service" from the root section, Thymus will show all these lines. Further, Thymus tries to find what else could be united. Here is the "timestamps" keyword, there is the second bud at the virtual branch. The user can display all lines with the "service timestamps".
 
-The filtering requires a [PCRE](https://www.pcre.org/) rule, the heuristics mechanism does not. This rule should consider the "no" keyword (the second line of the example above), the heuristics mechanism does it by default. The latter also understands the concept of levels, and it won't show stubs from any nested sections. To account for it, the PCRE rule must be more sophisticated.
+A user can just use the `show` command with the `include` sub-command for this goal, but this approach has some limitations:
+
+* The filtering requires a [PCRE](https://www.pcre.org/) rule, the heuristics mechanism does not.
+* This rule should consider the "no" keyword (the second line of the example above), the heuristics mechanism does it by default.
+* The latter also understands the concept of levels, and it won't show stubs from any nested sections. To account for it, the PCRE rule must be more sophisticated.
+* The auto-complete mechanism works with the virtual branches made by the heuristics algorithm.
 
 The improved heuristics algorithm works under any level of hierarchy.
 
