@@ -56,6 +56,8 @@ The second big step is the improved heuristics for all finite instructions. A lo
 
 > By default, the improved heuristics is disabled!
 
+> For results, made by the heuristics mechanism there is no support for the piping!
+
 ```
 service nagle
 no service pad
@@ -87,6 +89,7 @@ Every context is configured by Thymus immediately after the start. A user can tu
 
 * `set spaces` command overwrites the value received during the bootstrap of the context. It can be only 1, 2, or 4.
 * `set name` command sets the name of the context. By default, all contexts are unnamed. Without this setting, the comparing sub-command will not work. The name must contain between 4 and 16 symbols from the "0-9", and/or "a-z" sets.
+* `set encoding` command sets the encoding for the context. It could be used then as the encoding for the `save` sub-command.
 * `set heuristics` command overwrites the value received during the bootstrap of the context. It can be only 0, 1, "0", "1", "on", or "off.
 * `set crop` command overwrites the value received during the bootstrap of the context. It can be only 0, 1, "0", "1", "on", or "off.
 * `set promisc` command overwrites the value received during the bootstrap of the context. It can be only 0, 1, "0", "1", "on", or "off.
