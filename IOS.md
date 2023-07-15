@@ -141,6 +141,12 @@ The `sections` is a leading type. It constructs a list of names of all nested se
 
 > show router bgp 64512 | sections
 
+The `diff` is a leading type. A user can compare a distinct section with all its content from one context with the same section (path) from another. From the top of the context, all sections will be compared between contexts. This sub-command requires both contexts to be named.
+
+> show | diff file02
+
+> show interface loopback0 | diff file02
+
 ## Misc
 
 If a user got used to working with one platform, it is possible to use the same set of commands for all platforms. In other words, the `include` and `filter` are interchangeable, `diff` and `compare` too, and so on.
