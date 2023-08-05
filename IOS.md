@@ -32,6 +32,20 @@ In the above example, there are two sections, "redundancy" and "main-cpu". Thymu
 
 Another important thing is the accessible flag. The section's names are not atomic. In other words, if a section's name is comprised of at least two words, Thymus will split this name by these words. This is due to the repeating words from left to right united under the same hierarchy levels of a tree. Let's take the section from one of the previous examples: "aaa accounting network default". Thymus creates a branch with the four buds, but a user can not visit or display every one of them. There is no sense in that because "aaa", "aaa accounting", and "aaa accounting network" do not have any stubs or nested sections. All of these buds are marked as not accessible, and Thymus will show an error when a user tries to visit or display one.
 
+### Important notes
+
+Thymus expects that a configuration file's structure is machine formatted. When an engineer alters the file it creates possibilities to change the structure in a way that Thymus cannot understand or, even worst, understand incorrectly. Please, pay attention to existent indentation whenever you edit your IOS-like files!
+
+```
+interface X
+..ip address x.x.x.x y.y.y.y
+..
+..interface Y
+....ip address z.z.z.z w.w.w.w
+```
+
+The example above shows one of the possible issues (periods are for convenient reading). Probably, a system's parser can understand this sequence of lines as two separate interface-like sections, but Thymus would see interface Y as an inner section of interface X.
+
 ### Heuristics
 
 As was previously stated, IOS' structure has some flaws. Thymus tries to address them to increase user experience.
