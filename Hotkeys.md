@@ -61,11 +61,12 @@ This screen supports all the hotkeys of the main screen and additional ones:
 
 The input field supports all the default keys and additional ones:
 * `Arrow Up`, and `Arrow Down` to move a selection inside the left sidebar up and down respectively if a legacy Tab mode is on. When the Enhanced Tab is on, these hotkeys move the content of the Main output field.
+* `Ctrl`+`Up`, and `Ctrl`+`Down` to select a previously inserted command from a history list.
 * `Tab` to accept the completion suggestion from the left sidebar if there is such a suggestion when the Input field is non-empty. If the Input field is empty, it moves the focus to the Main output field.
 
 ## Selecting and copying the text
 
-To select the content without elements of the Left sidebar use the `Ctrl+B` combination to hide it.
+To select the content without elements of the Left sidebar use the `Ctrl`+`B` combination to hide it.
 
 From the Textual documentation:
 
