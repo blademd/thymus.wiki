@@ -64,11 +64,13 @@ The algorithm deduces that the first line is a section, but the fourth is not. F
 
 Moreover, the "interface" and "route-map" sections are clear from inaccessibility. A user can navigate them for more convenience if the user wants to see all interfaces at once, for example.
 
+> Users can disable the base heuristics described above.
+
 > There were some thoughts also about the "vlan" section. But it requires some further discussion.
 
 The second big step is the improved heuristics for all finite instructions. A lot of stubs at the same level of hierarchy share some number of keywords from left to right. Thymus artificially unites them together by this marker. You can not navigate these new branches, but you can display them.
 
-> By default, the improved heuristics is disabled!
+> By default, the improved heuristics mechanism is disabled!
 
 > For results, made by the heuristics mechanism there is no support for the piping!
 
@@ -104,7 +106,8 @@ Every context is configured by Thymus immediately after the start. A user can tu
 * `set spaces` command overwrites the value received during the bootstrap of the context. It can be only 1, 2, or 4.
 * `set name` command sets the name of the context. By default, all contexts are unnamed. Without this setting, the comparing sub-command will not work. The name must contain between 4 and 16 symbols from the "0-9", and/or "a-z" sets.
 * `set encoding` command sets the encoding for the context. It could be used then as the encoding for the `save` sub-command.
-* `set heuristics` command overwrites the value received during the bootstrap of the context. It can be only 0, 1, "0", "1", "on", or "off.
+* `set heuristics` command overwrites the value received during the bootstrap of the context for the improved heuristics mechanism. It can be only 0, 1, "0", "1", "on", or "off.
+* `set base_heuristics` command overwrites the value received during the bootstrap of the context for the base heuristics mechanism. It can be only 0, 1, "0", "1", "on", or "off.
 * `set crop` command overwrites the value received during the bootstrap of the context. It can be only 0, 1, "0", "1", "on", or "off.
 * `set promisc` command overwrites the value received during the bootstrap of the context. It can be only 0, 1, "0", "1", "on", or "off.
 
