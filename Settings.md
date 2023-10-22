@@ -11,8 +11,11 @@ All settings are stored inside the "settings/thymus.json" file. There is a struc
 ### Global settings
 
 * `theme` key has a string-based value that sets a highlighting theme for all working screens (their text field to be precise).
-* `filename_len` key has either an integer-based or string-based **numerical** value that sets a maximum length of a filename on the status bar of a working screen. When a filename (including its path) is longer than this value, it is reduced from the beginning (Screenshot #1). Sometimes filenames are too long, and Thymus will evict them from the status bar. A user can configure some value to be always sure that a filename is shown.
+* `night_mode` key has a value from [0, 1, "0", "1", "on", "off"]. By default, it is off. Specifies whether the App is run in night mode or not. It is automatically saved by `Ctrl+N` hotkey.
+* `filename_len` key has either an integer-based or string-based **numerical** value that sets the maximum length of a filename on the status bar of a working screen. When a filename (including its path) is longer than this value, it is reduced from the beginning (Screenshot #1). Sometimes filenames are too long, and Thymus will evict them from the status bar. A user can configure some value to be always sure that a filename is shown.
 * `sidebar_limit` key has either an integer-based or string-based **numerical** value that sets the maximum length of the left sidebar of a working screen (Screenshot #2). Too many elements may influence your experience! *Frankly speaking, there is no good reason to have a really big value for this setting. Every next symbol will reduce the list narrowing the scope for more precise completions.*
+* `sidebar_strict_on_tab` key has a value from [0, 1, "0", "1", "on", "off"]. By default, it is on. Enables the Enhanced Tab mode. In this mode, the auto-completion engine tries to find the most common part for all elements of the Left sidebar. After that, the user`s input is awaited.
+* `open_dialog_platform` key has a string-based value that sets a default platform for the Platform switch of the Open dialog. By default, it is JUNOS. It is automatically saved during the platforms` switching.
 
 ### JUNOS
 
