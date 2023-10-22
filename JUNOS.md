@@ -94,6 +94,12 @@ The `compare` is a leading type. A user can compare a distinct section with all 
 
 > show interfaces lo0 | compare file02
 
+The `contains` is a leading type. This sub-command recursively searches all pattern matches for sections and finite instructions. For example, show | contains "instance-type vpls;" gives you all sections where this pattern lives.
+
+> show | contains "instance-type vpls;"
+
+> show interfaces | contains "vlan-tagging"
+
 ## Misc
 
 If a user got used to working with one platform, it is possible to use the same set of commands for all platforms. In other words, the `filter` and `include` are interchangeable, `diff` and `compare` too, and so on.
