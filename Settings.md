@@ -19,7 +19,7 @@ All settings are stored inside the "settings/thymus.json" file. There is a struc
 
 ### JUNOS
 
-* `spaces` key has either an integer-based or string-based **numerical** value that sets the number of spaces for a text indentation.
+* `spaces` key has either an integer-based or string-based **numerical** value that sets the number of spaces for a text indentation. By default, it is 2.
 
 ### IOS/EOS/NXOS
 
@@ -42,14 +42,14 @@ The `global` prefix has two commands: `show` and `set`. Their meaning is self-ev
 The show commands:
 
 * `global show themes` returns a list with all available themes, and marks the current one with the asterisk symbol. Watch your input, themes are plural!
-* `global show filename_len`, `global show sidebar_limit` return just values for the respective settings.
+* `global show filename_len`, `global show sidebar_limit`, and other global settings return just values for the respective settings.
 * `global show platform` returns all running values for a selected platform (e.g., `global show ios`).
 * `global show platform defaults` returns all defaults for a selected platform, the values that Thymus internally stores, and uses in any emergency cases. It is also convenient to know them if you want to roll back some values to their defaults.
 
 The set commands:
 
 * `global set theme` to set a highlighting theme. The theme is singular!
-* `global set filename_len`, `global set sidebar_limit` to set respective global values.
+* `global set filename_len`, `global set sidebar_limit`, and other global settings to set respective global values.
 * `global set platform key value` to alter the key of the platform with the value (e.g., `global set junos spaces 4`, `global set eos heuristics on`, etc.).
 
 > `global set ...` updates the content of the "thymus.json"!
