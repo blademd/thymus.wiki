@@ -170,6 +170,7 @@ The `diff` is a leading type. A user can compare a distinct section with all its
 The `contains` is a leading type. This sub-command recursively searches all pattern matches for sections and finite instructions. For example, show | contains "vlan 10" gives you all sections where this pattern lives.
 
 > show | contains "vlan 10"
+
 > show interfaces | contains "speed 100"
 
 ## Misc
