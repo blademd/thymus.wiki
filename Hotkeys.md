@@ -2,7 +2,7 @@
 
 The main screen supports the next hotkeys:
 
-* `Ctrl`+`N` to toggle night mode (by default it is on).
+* `Ctrl`+`N` to toggle night mode.
 * `Ctrl`+`O` to show the open dialog.
 * `Ctrl`+`S` to show the context switch dialog.
 * `Ctrl`+`L` to show the logs dialog.
@@ -37,6 +37,11 @@ The open dialog **does not** support any hotkeys from the main screen list. Ther
 * `Arrow Up`, and `Arrow Down` to move a selection inside the directory tree and both selectors.
 * `Enter` to either expand any folder or copy a filename to the input field in the directory field.
 * `Escape` to silently close the dialog.
+* `p` to move the focus to the Platforms switch (does not work when the focus is on any input field!).
+* `e` to move the focus to the Encodings switch (does not work when the focus is on any input field!).
+* `t` to move the focus to the Directory tree (does not work when the focus is on any input field!).
+* `l` to switch tab left (does not work when the focus is on any input field!).
+* `r` to switch tab right (does not work when the focus is on any input field!).
 
 ## Switch contexts dialog
 
@@ -52,12 +57,15 @@ This screen supports all the hotkeys of the main screen and additional ones:
 
 * `Ctrl`+`B` to toggle the left sidebar.
 * `Escape`, and `Ctrl`+`;` to close this screen with a confirmation dialog.
+* `n` to load an additional screen for lengthy outputs explicitly (implicitly it is done by scrolling down).
 
 The input field supports all the default keys and additional ones:
-* `Arrow Up`, and `Arrow Down` to move a selection inside the left sidebar up and down respectively.
-* `Tab` to accept the completion suggestion from the left sidebar if there is such a suggestion or to do nothing. It does not move the focus!
+* `Arrow Up`, and `Arrow Down` to move a selection inside the left sidebar up and down respectively if a legacy Tab mode is on. When the Enhanced Tab is on, these hotkeys move the content of the Main output field.
+* `Tab` to accept the completion suggestion from the left sidebar if there is such a suggestion when the Input field is non-empty. If the Input field is empty, it moves the focus to the Main output field.
 
 ## Selecting and copying the text
+
+To select the content without elements of the Left sidebar use the `Ctrl+B` combination to hide it.
 
 From the Textual documentation:
 
