@@ -21,16 +21,17 @@ All settings are stored inside the "settings/thymus.json" file. There is a struc
 
 * `spaces` key has either an integer-based or string-based **numerical** value that sets the number of spaces for a text indentation.
 
-### IOS/EOS
+### IOS/EOS/NXOS
 
-* `spaces` key has either an integer-based or string-based **numerical** value that sets the number of spaces for a text indentation.
-* `heuristics` key has a value from [0, 1, "0", "1", "on", "off"]. This option toggles the heuristics mechanism for a platform's parser (refer to the documentation of a selected platform).
-* `crop` key has a value from [0, 1, "0", "1", "on", "off"]. This option allows a parser to crop lines from the beginning (refer to the documentation of a selected platform). It requires the heuristics mode to be enabled first!
-* `promisc` key has a value from [0, 1, "0", "1", "on", "off"]. This option checks the config to have the "end" keyword at the bottom.
+* `spaces` key has either an integer-based or string-based **numerical** value that sets the number of spaces for a text indentation. By default, it is 1.
+* `heuristics` key has a value from [0, 1, "0", "1", "on", "off"]. This option toggles the heuristics mechanism for a platform's parser (refer to the documentation of a selected platform). By default, it is off.
+* `base_heuristics` key has a value from [0, 1, "0", "1", "on", "off"]. This option toggles the base heuristics mechanism for a platform's parser (refer to the documentation of a selected platform). By default, it is on.
+* `crop` key has a value from [0, 1, "0", "1", "on", "off"]. This option allows a parser to crop lines from the beginning (refer to the documentation of a selected platform). It requires the heuristics mode to be enabled first! By default, it is off.
+* `promisc` key has a value from [0, 1, "0", "1", "on", "off"]. This option checks the config to have the "end" keyword at the bottom. By default, it is off.
 
 ## logging.conf
 
-This file has a well-known structure. You can find the extensive description in the [Python documentation](https://docs.python.org/3/library/logging.config.html#configuration-file-format). By default, the log system uses a file-rotating mechanism that creates no more than 5 log files each of which is not bigger than 5 megabytes. The logs could be found in the "log/thymus.log" file.
+This file has a well-known structure. You can find the extensive description in the [Python documentation](https://docs.python.org/3/library/logging.config.html#configuration-file-format). By default, the log system uses a file-rotating mechanism that creates no more than 5 log files each of which is not bigger than 5 megabytes. The logs can be found in the "log/thymus.log" file.
 
 ## Command Line
 
