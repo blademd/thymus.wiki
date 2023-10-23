@@ -1,6 +1,6 @@
 ## What is Thymus?
 
-Thymus is a network configurations browser. It facilitates navigation through huge configuration files, research of several files simultaneously, and so on.
+Thymus is a network configuration browser. It facilitates navigation through huge configuration files, research of several files simultaneously, and so on.
 
 Made by a network engineer for network engineers!
 
