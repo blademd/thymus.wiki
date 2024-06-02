@@ -1,70 +1,81 @@
+## Important notes
+
+Starting from 0.1.8, Thymus employs the second version of its configuration file. Thus, there is a special setting called "config_version". Thymus checks its presence now and converts the config file to a new scheme if a version of the file is not "2".
+
+All platform settings are stored in separate files now for convenience (in the same folder as the global configuration).
+
+Logging settings moved from a dedicated file into the global config.
+
+The `global set` command is obsolete and is not supported anymore.
+
 ## General Info
 
-Thymus supports two ways of configuring: configuration files, and the command line. The configuration files allow a user to configure Thymus and its log system. They are available in the "settings/" folder. Whereas CLI is only for the application settings, you can't configure the logging system via CLI.
+Thymus supports several ways of configuring: configuration files, GUI, and the command line. We recommend using the GUI option for general settings and CLI for fine-tuning a working context.
 
 ## thymus.json
 
-All settings are stored inside the "settings/thymus.json" file. There is a structure where global settings are at the first level of a file's hierarchy, and platform settings are at the second. Every platform has its own key at the global level.
+Global and logging settings are stored inside the "thymus.json" file.
 
-> Changes made in the file are applicable only for the next run of Thymus. CLI can make them in runtime.
+> Most changes made in the file apply only to the next opened context! You can tune some platform settings via the CLI command `set`.
 
 ### Global settings
 
-* `theme` key has a string-based value that sets a highlighting theme for all working screens (their text field to be precise).
-* `night_mode` key has a value from [0, 1, "0", "1", "on", "off"]. By default, it is off. Specifies whether the App is run in night mode or not. It is automatically saved by `Ctrl+N` hotkey.
-* `filename_len` key has either an integer-based or string-based **numerical** value that sets the maximum length of a filename on the status bar of a working screen. When a filename (including its path) is longer than this value, it is reduced from the beginning (Screenshot #1). Sometimes filenames are too long, and Thymus will evict them from the status bar. A user can configure some value to be always sure that a filename is shown.
-* `sidebar_limit` key has either an integer-based or string-based **numerical** value that sets the maximum length of the left sidebar of a working screen (Screenshot #2). Too many elements may influence your experience! *Frankly speaking, there is no good reason to have a really big value for this setting. Every next symbol will reduce the list narrowing the scope for more precise completions.*
-* `sidebar_strict_on_tab` key has a value from [0, 1, "0", "1", "on", "off"]. By default, it is on. Enables the Enhanced Tab mode. In this mode, the auto-completion engine tries to find the most common part for all elements of the Left sidebar. After that, the user`s input is awaited.
-* `open_dialog_platform` key has a string-based value that sets a default platform for the Platform switch of the Open dialog. By default, it is JUNOS. It is automatically saved during the platforms` switching.
+* `system_encoding` is a string-based value that sets an encoding of the system config and log files (it does not apply to network config files).
+* `last_opened_platform` is an unsigned integer value, an index of the last opened platform. This value is used by the Open Dialog, and we do not recommend altering it.
+* `default_folder` is a string-based value of a path to be opened by the Open Dialog each time after Thymus started.
+* `saves_folder` is a string-based value of a path to save files by the _sub_-command `save`. Do not get confused with the `save` command.
+* `screens_folder` is a string-based value of a path to save screenshots (the feature is not available in 0.1.8). 
+* `theme` is a string-based value that sets a highlighting theme for the `view` mode.
+* `night_mode` is a bool value that sets the night mode on or off.
+* `filename_max_length` is not used anymore, it is being deleted in the next release.
+* `sidebar_max_length` is an unsigned integer value that sets the maximum length of the left sidebar of a working screen. Too many elements may impact your experience, slowing the application.
+* `network_connection_timeout` is an unsigned integer value of time in seconds the Netloader module awaits an answer from a remote machine.
+* `editor_frequency_factor` is an unsigned integer value that governs the time the editor sleeps between two consequent chunks of lines. The default is 4 which is 0.4 seconds. The fastest mode is 0.2 seconds now.
+* `editor_scale_factor` is an unsigned integer value multiplied by the current application height (a vertical window size) gives a count of lines per every displayed chunk. Combined with the frequency factor can improve the loading of the content after the `edit` command, but it can hang the application down.
+* `save_on_commit` is a bool value, if it is set, automatically runs the `save` command after every successful `commit` command. It does not apply to the `rollback` command
+
+### Logging settings
+
+These are well-known settings. You can find the extensive description in the [Python documentation](https://docs.python.org/3/library/logging.config.html#configuration-file-format). By default, the log system uses a file-rotating mechanism that creates no more than 5 log files each of which is not bigger than 5 megabytes. The logs can be found in the "log/thymus.log" file.
+
+## Platforms
+
+All platforms share the same settings (keys, not values) from the Common and Aliases sections below.
+
+### Common
+
+* `spaces` is an unsigned integer value that sets the number of spaces for a text indentation.
+* `up_limit` is an unsigned integer value that sets the maximum depth for the `up` command (i.e., a value for `x` where `x` is `up x`).
+
+### Aliases
+
+Every command and sub-command has its unique name specific to a platform. For instance, for JunOS there is the `up` command, while for IOS it is the `exit` command. They do the same things, but users from the JunOS world got used to using their keywords just as IOS users and anybody else. But if you want to overwrite any command to your favorite it is possible on per platform basis. You can also align all platforms to the same scheme.
+
+All alias keys start with `alias_`.
 
 ### JUNOS
 
-* `spaces` key has either an integer-based or string-based **numerical** value that sets the number of spaces for a text indentation. By default, it is 2.
+JunOS supports only `spaces` and `up_limit` settings.
 
-### IOS/EOS/NXOS
+### IOS
 
-* `spaces` key has either an integer-based or string-based **numerical** value that sets the number of spaces for a text indentation. By default, it is 1.
+IOS supports `spaces` and `up_limit` too, besides it has several additional settings.
+
+> There is a subtle nuance in configuring IOS-like settings! See below.
+
+All IOS-like settings are bool variables in terms of a JSON file. Thus, if you edit a platform configuration file (we still do not recommend this way) use `true` or `false` values without any `'"`. There are user-friendly switches when you toggle these settings via the Thymus user interface. Pay attention, to the changes made via a file or UI, apply only to the next opened context but not the current one!
+
+When you tune a platform of the current working context via the `set` command, the settings do not use `true` or `false` values! See the rules below.
+
 * `heuristics` key has a value from [0, 1, "0", "1", "on", "off"]. This option toggles the heuristics mechanism for a platform's parser (refer to the documentation of a selected platform). By default, it is off.
 * `base_heuristics` key has a value from [0, 1, "0", "1", "on", "off"]. This option toggles the base heuristics mechanism for a platform's parser (refer to the documentation of a selected platform). By default, it is on.
 * `crop` key has a value from [0, 1, "0", "1", "on", "off"]. This option allows a parser to crop lines from the beginning (refer to the documentation of a selected platform). It requires the heuristics mode to be enabled first! By default, it is off.
 * `promisc` key has a value from [0, 1, "0", "1", "on", "off"]. This option checks the config to have the "end" keyword at the bottom. By default, it is off.
 
-## logging.conf
+### EOS/NX-OS/XR-OS
 
-This file has a well-known structure. You can find the extensive description in the [Python documentation](https://docs.python.org/3/library/logging.config.html#configuration-file-format). By default, the log system uses a file-rotating mechanism that creates no more than 5 log files each of which is not bigger than 5 megabytes. The logs can be found in the "log/thymus.log" file.
+The same as IOS except these platforms do not have the `promisc` setting (to be specific, this setting is always on).
 
-## Command Line
+### Command Line
 
-Every working context has an input field. This field is capable not only of working with a network configuration file. With the prefix `global` a user can change any settings in the "thymus.json", and also in runtime.
-
-The `global` prefix has two commands: `show` and `set`. Their meaning is self-evident.
-
-The show commands:
-
-* `global show themes` returns a list with all available themes, and marks the current one with the asterisk symbol. Watch your input, themes are plural!
-* `global show filename_len`, `global show sidebar_limit`, and other global settings return just values for the respective settings.
-* `global show platform` returns all running values for a selected platform (e.g., `global show ios`).
-* `global show platform defaults` returns all defaults for a selected platform, the values that Thymus internally stores, and uses in any emergency cases. It is also convenient to know them if you want to roll back some values to their defaults.
-
-The set commands:
-
-* `global set theme` to set a highlighting theme. The theme is singular!
-* `global set filename_len`, `global set sidebar_limit`, and other global settings to set respective global values.
-* `global set platform key value` to alter the key of the platform with the value (e.g., `global set junos spaces 4`, `global set eos heuristics on`, etc.).
-
-> `global set ...` updates the content of the "thymus.json"!
-
-<details>
-   <summary>Screenshots</summary>
-   <hr>
-
- Screenshot #1
-
- ![thymus_status_bar_limited_filename](https://github.com/blademd/thymus/assets/1499024/0c098662-d7ec-4c52-9fe5-04c969b8d14a)
-
- Screenshot #2
-
- ![thymus_sidebar_limited](https://github.com/blademd/thymus/assets/1499024/71f5a97a-4825-4858-8f86-52daa1a6cd69)
-
-</details> 
-
+Every working context has an input field. This field is capable not only of working with a network configuration file. With the command `set` it is possible to change any settings of the current platform in the runtime.
