@@ -71,6 +71,7 @@ When you tune a platform of the current working context via the `set` command, t
 * `base_heuristics` key has a value from [0, 1, "0", "1", "on", "off"]. This option toggles the base heuristics mechanism for a platform's parser (refer to the documentation of a selected platform). By default, it is on.
 * `crop` key has a value from [0, 1, "0", "1", "on", "off"]. This option allows a parser to crop lines from the beginning (refer to the documentation of a selected platform). It requires the heuristics mode to be enabled first! By default, it is off.
 * `promisc` key has a value from [0, 1, "0", "1", "on", "off"]. This option checks the config to have the "end" keyword at the bottom. By default, it is off.
+* `find_head` key has a value from [0, 1, "0", "1", "on", "off"]. Refer to the documentation of a selected platform.
 
 ### EOS/NX-OS/XR-OS
 
