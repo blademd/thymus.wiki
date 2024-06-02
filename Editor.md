@@ -42,6 +42,16 @@ After a successful commit, Thymus creates a new context and increases the curren
 
 > One can set the global setting `save_on_commit` which saves data after every successful commit. Pay attention, the setting starts working for the next opened file!
 
+### History
+
+After the first commit, Thymus creates a special file with the ".history" extension. Its name is the same as the name of the opened one. The Open dialog does not show history files!
+
+History files are binary compressed JSON files (it requires the msgpack library). They contain only changes of the original file from one commit to another. Thymus looks for the optimization of memory usage in terms of RAM and disk space.
+
+Next time, when a file that has its history log is opened, Thymus loads this history and produces contexts for all commits. The last commit becomes a current working one.
+
+At the moment, there is no option to load a file without its history when the file has it. Move its history file aside for that manually.
+
 ### Rolling back
 
 TBD
