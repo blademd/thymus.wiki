@@ -28,3 +28,16 @@ The `editor_scale_factor` is a dynamic count of lines sent to the Editor widget.
 
 One can specify a value in the 1 to 4 range. By default, it is 2.
 
+## Committing
+
+An edited path (its content) must be committed to preserve the changes. There is the `commit` command for that goal. Thymus tries to validate the changes before making them permanent. It includes several steps:
+* Committing empty data is prohibited. There are some internal reasons for this. If you want to purge a path content do it from the previous hierarchy.
+* Redundant statements or sections are also a barrier.
+* Things that broke the syntax tree are considered invalid:
+* * Forgotten brackets where they apply.
+* * Indentation mistakes. Again, for some internal reasons, the indentation of any new data must follow the current minimum.
+* Content must end with the new empty line, its indentation must be absent (the only exception). Check the presence of more than one empty line, it is considered a mistake!
+
+After a successful commit, Thymus creates a new context and increases the current context number by one. That is how one can follow the progress of changes. Modified data is not saved into a source file by default! Even if after a commit. To save the data use the `save` command (do not confuse it with the sub-command) from the `view` mode.
+
+> One can set the global setting `save_on_commit` which saves data after every successful commit. Pay attention, the setting starts working for the next opened file!
