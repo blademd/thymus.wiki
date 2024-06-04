@@ -61,8 +61,6 @@ JunOS supports only `spaces` and `up_limit` settings.
 
 IOS supports `spaces` and `up_limit` too, besides it has several additional settings.
 
-> There is a subtle nuance in configuring IOS-like settings! See below.
-
 * `heuristics` is a bool value. This option toggles the heuristics mechanism for a platform's parser (refer to the documentation of a selected platform). By default, it is false.
 * `base_heuristics` is a bool value. This option toggles the base heuristics mechanism for a platform's parser (refer to the documentation of a selected platform). By default, it is true.
 * `crop` is a bool value. This option allows a parser to crop lines from the beginning (refer to the documentation of a selected platform). It requires the heuristics mode to be enabled first! By default, it is false.
