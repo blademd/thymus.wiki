@@ -63,19 +63,15 @@ IOS supports `spaces` and `up_limit` too, besides it has several additional sett
 
 > There is a subtle nuance in configuring IOS-like settings! See below.
 
-All IOS-like settings are bool variables in terms of a JSON file. Thus, if you edit a platform configuration file (we still do not recommend this way) use `true` or `false` values without any `'"`. There are user-friendly switches when you toggle these settings via the Thymus user interface. Pay attention, to the changes made via a file or UI, apply only to the next opened context but not the current one!
-
-When you tune a platform of the current working context via the `set` command, the settings do not use `true` or `false` values! See the rules below.
-
-* `heuristics` key has a value from [0, 1, "0", "1", "on", "off"]. This option toggles the heuristics mechanism for a platform's parser (refer to the documentation of a selected platform). By default, it is off.
-* `base_heuristics` key has a value from [0, 1, "0", "1", "on", "off"]. This option toggles the base heuristics mechanism for a platform's parser (refer to the documentation of a selected platform). By default, it is on.
-* `crop` key has a value from [0, 1, "0", "1", "on", "off"]. This option allows a parser to crop lines from the beginning (refer to the documentation of a selected platform). It requires the heuristics mode to be enabled first! By default, it is off.
-* `promisc` key has a value from [0, 1, "0", "1", "on", "off"]. This option checks the config to have the "end" keyword at the bottom. By default, it is off.
-* `find_head` key has a value from [0, 1, "0", "1", "on", "off"]. Refer to the documentation of a selected platform.
+* `heuristics` is a bool value. This option toggles the heuristics mechanism for a platform's parser (refer to the documentation of a selected platform). By default, it is false.
+* `base_heuristics` is a bool value. This option toggles the base heuristics mechanism for a platform's parser (refer to the documentation of a selected platform). By default, it is true.
+* `crop` is a bool value. This option allows a parser to crop lines from the beginning (refer to the documentation of a selected platform). It requires the heuristics mode to be enabled first! By default, it is false.
+* `promisc` is a bool value. This option checks the config to have the "end" keyword at the bottom. By default, it is false.
+* `find_head` is a bool value. Refer to the documentation of a selected platform.
 
 ### EOS/NX-OS/XR-OS
 
-The same as IOS except these platforms do not have the `promisc` setting (to be specific, this setting is always on).
+The same as IOS except these platforms do not have the `promisc` setting (to be specific, this setting is always true).
 
 ### Command Line
 
