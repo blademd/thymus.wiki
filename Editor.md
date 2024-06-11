@@ -56,7 +56,7 @@ At the moment, there is no option to load a file without its history when the fi
 
 ### Rolling back
 
-A user can discard any changes in a chain. Any original text has an index of zero. Thymus considers an opened configuration as a context. Before 0.1.8, there was only one context per the Working screen. Sometimes we call the latter the Working context. Now, the Working screen can hold more than one context (a variant of an opened configuration). Every variant has its consecutive index comprising a chain.
+A user can discard any changes in a chain. An original text (without a history) always has an index of zero. Thymus considers an opened configuration as a context. Before 0.1.8, there was only one context per the Working screen. Sometimes we call the latter the Working context. Now, the Working screen can hold more than one context (a variant of an opened configuration). Every variant has its consecutive index comprising a chain.
 
 Any user's commands apply to the latest variant in the chain. In other words, the `show` command will show the content of the recently modified version of the configuration. To better understand the changes that were made a user may compare the current context with any previous one. For that goal, the `diff` sub-command supports `rollback` modification. This modification requires an index of the previous context. For example, the `show | diff rollback 1` command displays the diff-output of **all** the changes that were made from the context of the index one toward the latest one.
 
