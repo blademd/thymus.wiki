@@ -20,11 +20,11 @@ Another option to leave the `edit` mode is the `exit` command.
 
 One can slightly increase the drawing speed. First, it is important to know any speed-ups can lead to the hanging of the application. There are always some tradeoffs.
 
-The `editor_frequency_factor` is the gap between two consecutive portions sent to the Editor widget. In other words, the data of a specific path, that must be loaded to the Editor, is split into chunks. These chunks are sent to the Editor one by one with the time gaps among them. The smaller gap the faster the completion time. At the same time, this gap is vital to the overall performance, it gives Thymus some time to react to other events (e.g., to refresh its UI).
+The `editor_frequency_factor` is the gap between two consecutive portions sent to the Editor widget. In other words, the data of a specific path must be loaded to the Editor, so they are split into chunks. These chunks are sent to the Editor individually with the time gaps among them. The smaller gap the faster the completion time. At the same time, this gap is vital to the overall performance, it gives Thymus some time to react to other events (e.g., to refresh its UI).
 
 There are four possible options for the `editor_frequency_factor`. By default, it is 4 which means 0.4 sec gap.
 
-The `editor_scale_factor` is a dynamic count of lines sent to the Editor widget. This is the size of the chunk. This size depends on two factors. The first is a vertical window size. The second is the value of this setting itself. They produce the total number of lines in the chunk.
+The `editor_scale_factor` is a dynamic count of lines sent to the Editor widget. This is the size of the chunk. This size depends on two factors. The first is a vertical window size. The second is the value of this setting itself. They produce the total number of lines in the chunk. For example, if the vertical size is 80 lines and the scale factor is 2, the chunk size is 160. Thus, for each update, the Editor will be fed 160 lines.
 
 One can specify a value in the 1 to 4 range. By default, it is 2.
 
