@@ -62,3 +62,8 @@ Any user's commands apply to the latest variant in the chain. In other words, th
 
 > One can redefine the `diff` sub-command by any other option. The `rollback` keyword can not be modified!
 
+Finally, in the `edit` mode a user can discard changes. Discards are cumulative. This means that rolling back to a point in the chain discards **all** the changes after the point. In other words, if the current context index is 5, rolling back to the index of 2 discards: 5, 4, and 3 contexts. There is the `rollback` command for the `edit` mode, it requires a single argument of a context index.
+
+After a rollback, Thymus exits from the `edit` mode to the `view` mode. It automatically sets the root path as a working one for the current context.
+
+> To ease a rollback operation, it is better to visit an arbitrary path that has little content before entering the `edit` mode. The path itself is unimportant in terms of the rollback, Thymus ignores it.
