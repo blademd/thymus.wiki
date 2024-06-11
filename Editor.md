@@ -1,8 +1,10 @@
 With 0.1.8 Thymus introduces the editor capabilities. Now there are two modes for a working context `view` and `edit`. The former is familiar to an experienced Thymus user, this mode is also by default. The latter is something new.
 
+> In this memo the `text` term is interchangeable with the `configuration file`.
+
 ### Switching between modes
 
-A working screen (or context) is in the `view` mode by default. One can notice a greenish label in the bottom right corner denotes the current mode. To enter the `edit` mode a user sends the `edit` command. We recommend visiting a specific path (a part of the configuration) before doing so. This is because displaying a large portion of text may be slow on some systems.
+A working screen (or context) is in the `view` mode by default. One can notice a greenish label in the bottom right corner denotes the current mode. To enter the `edit` mode, a user sends the `edit` command. We recommend visiting a specific path (a part of the configuration) before doing so. This is because displaying a large portion of text may be slow on some systems.
 
 > The smaller a configuration block the faster the loading time.
 
@@ -20,7 +22,7 @@ Another option to leave the `edit` mode is the `exit` command.
 
 One can slightly increase the drawing speed. First, it is important to know any speed-ups can lead to the hanging of the application. There are always some tradeoffs.
 
-The `editor_frequency_factor` is the gap between two consecutive portions sent to the Editor widget. In other words, the data of a specific path must be loaded to the Editor, so they are split into chunks. These chunks are sent to the Editor individually with the time gaps among them. The smaller gap the faster the completion time. At the same time, this gap is vital to the overall performance, it gives Thymus some time to react to other events (e.g., to refresh its UI).
+The `editor_frequency_factor` is the gap between two consecutive portions sent to the Editor widget. In other words, the data of a specific path must be loaded to the Editor, so they are split into chunks. These chunks are sent to the Editor with the time gaps among them. The smaller gap, the faster the completion time. At the same time, this gap is vital to the overall performance, it gives Thymus some time to react to other events (e.g., to refresh its UI).
 
 There are four possible options for the `editor_frequency_factor`. By default, it is 4 which means 0.4 sec gap.
 
@@ -31,14 +33,14 @@ One can specify a value in the 1 to 4 range. By default, it is 2.
 ### Committing
 
 An edited path (its content) must be committed to preserve the changes. There is the `commit` command for that goal. Thymus tries to validate the changes before making them permanent. It includes several steps:
-* Committing empty data is prohibited. There are some internal reasons for this. If you want to purge a path content do it from the previous hierarchy.
+* Committing empty data is prohibited. There are some internal reasons for this. If you want to purge a path content, do it from the previous hierarchy.
 * Redundant statements or sections are also a barrier.
 * Things that broke the syntax tree are considered invalid:
 * * Forgotten brackets where they apply.
 * * Indentation mistakes. Again, for some internal reasons, the indentation of any new data must follow the current minimum.
 * Content must end with the new empty line, its indentation must be absent (the only exception). Check the presence of more than one empty line, it is considered a mistake!
 
-After a successful commit, Thymus creates a new context and increases the current context number by one. That is how one can follow the progress of changes. Modified data is not saved into a source file by default! Even if after a commit. To save the data use the `save` command (do not confuse it with the sub-command) from the `view` mode.
+After a successful commit, Thymus creates a new context and increases the current context number by one. That is how one can follow the progress of changes. Modified data is not saved into a source file by default! Even if after a commit. To save the data, use the `save` command (do not confuse it with the sub-command) from the `view` mode.
 
 > One can set the global setting `save_on_commit` which saves data after every successful commit. Pay attention, the setting starts working for the next opened file!
 
@@ -54,4 +56,9 @@ At the moment, there is no option to load a file without its history when the fi
 
 ### Rolling back
 
-TBD
+A user can discard any changes in a chain. Any original text has an index of zero. Thymus considers an opened configuration as a context. Before 0.1.8, there was only one context per the Working screen. Sometimes we call the latter the Working context. Now, the Working screen can hold more than one context (a variant of an opened configuration). Every variant has its consecutive index comprising a chain.
+
+Any user's commands apply to the latest variant in the chain. In other words, the `show` command will show the content of the recently modified version of the configuration. To better understand the changes that were made a user may compare the current context with any previous one. For that goal, the `diff` sub-command supports `rollback` modification. This modification requires an index of the previous context. For example, the `show | diff rollback 1` command displays the diff-output of **all** the changes that were made from the context of the index one toward the latest one.
+
+> One can redefine the `diff` sub-command by any other option. The `rollback` keyword can not be modified!
+
