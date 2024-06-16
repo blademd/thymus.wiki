@@ -1,3 +1,5 @@
+> This guide is based on versions before 0.1.8!
+
 ## Main screen
 
 The main screen is just a bootstrap field, it does not contain any active elements. It is always present in the background of Thymus.
