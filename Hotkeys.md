@@ -1,3 +1,5 @@
+> This guide is based on versions before 0.1.8!
+
 ## Main screen
 
 The main screen supports the next hotkeys:
