@@ -1,3 +1,5 @@
+> This guide is based on versions before 0.1.8!
+
 ## General Info
 
 Juniper "JunOS" is a really popular platform, especially amid the service provider fellas. It is the first platform Thymus supported. The core logic of the application is built around the navigational principles of this platform. So, engineers who know JunOS are especially beneficial from that fact.
